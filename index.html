@@ -43,23 +43,11 @@
       --card-line: 1.5;
     }
 
-    body[data-scale="a"] {
-      --card-font: 1.25rem;
-      --card-line: 1.5;
-    }
-    body[data-scale="ap"] {
-      --card-font: 1.55rem;
-      --card-line: 1.45;
-    }
-    body[data-scale="app"] {
-      --card-font: 1.9rem;
-      --card-line: 1.38;
-    }
+    body[data-scale="a"] { --card-font: 1.25rem; --card-line: 1.5; }
+    body[data-scale="ap"] { --card-font: 1.55rem; --card-line: 1.45; }
+    body[data-scale="app"] { --card-font: 1.9rem; --card-line: 1.38; }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -81,7 +69,6 @@
       gap: 12px;
     }
 
-    /* Top utility bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -110,16 +97,22 @@
       background: var(--surface);
       color: var(--text-muted);
     }
-    .mode-pill.blind {
-      background: #111827;
-      color: #ffffff;
-      border-color: #111827;
+    .mode-pill.blind { background: #111827; color: #ffffff; border-color: #111827; }
+    .mode-pill.personal { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+
+    .sync-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
     }
-    .mode-pill.personal {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent-border);
-    }
+    .sync-pill.synced { background: #f0fdf4; color: #166534; border-color: #86efac; }
+    .sync-pill.queued { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .sync-pill.error { background: #fff5f5; color: #991b1b; border-color: #fca5a5; }
 
     .controls-row {
       display: flex;
@@ -164,11 +157,8 @@
       min-height: 38px;
       cursor: pointer;
     }
-    .util-btn:active {
-      background: var(--surface-alt);
-    }
+    .util-btn:active { background: var(--surface-alt); }
 
-    /* Queue tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -209,12 +199,8 @@
       padding: 2px 7px;
       border-radius: 999px;
     }
-    .tab-btn.active .tab-count {
-      background: #111827;
-      color: #ffffff;
-    }
+    .tab-btn.active .tab-count { background: #111827; color: #ffffff; }
 
-    /* Progress bar */
     .progress-row {
       display: flex;
       align-items: center;
@@ -239,7 +225,6 @@
       transition: width 180ms ease;
     }
 
-    /* Main card */
     .stage {
       flex: 1;
       display: flex;
@@ -270,12 +255,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .meta-tags {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .meta-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .tag {
       background: var(--surface-alt);
@@ -332,7 +312,6 @@
       margin-top: 2px;
     }
 
-    /* Masked entity chips (Blind Label only) */
     .mask-chip {
       display: inline-flex;
       align-items: center;
@@ -371,30 +350,13 @@
       min-height: 40px;
       cursor: pointer;
     }
-    .peek-btn.active {
-      background: #111827;
-      color: #ffffff;
-      border-color: #111827;
-    }
+    .peek-btn.active { background: #111827; color: #ffffff; border-color: #111827; }
 
-    .blind-note {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
+    .blind-note { font-size: 0.78rem; color: var(--text-muted); }
 
-    /* Oversized thumb action deck */
-    .thumb-deck {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 4px;
-    }
+    .thumb-deck { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
 
-    .primary-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .primary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .action-btn {
       position: relative;
@@ -411,24 +373,11 @@
       gap: 4px;
       transition: transform 90ms ease, box-shadow 120ms ease;
     }
-    .action-btn:active {
-      transform: scale(0.98);
-    }
-    .action-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .action-btn:active { transform: scale(0.98); }
+    .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-left {
-      background: var(--left-bg);
-      border: 2px solid var(--left-border);
-      color: var(--left-text);
-    }
-    .btn-right {
-      background: var(--right-bg);
-      border: 2px solid var(--right-border);
-      color: var(--right-text);
-    }
+    .btn-left { background: var(--left-bg); border: 2px solid var(--left-border); color: var(--left-text); }
+    .btn-right { background: var(--right-bg); border: 2px solid var(--right-border); color: var(--right-text); }
     .btn-skip {
       background: var(--skip-bg);
       border: 1.5px solid var(--skip-border);
@@ -460,11 +409,7 @@
       box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
     }
 
-    .btn-sub {
-      font-size: 0.78rem;
-      font-weight: 600;
-      opacity: 0.8;
-    }
+    .btn-sub { font-size: 0.78rem; font-weight: 600; opacity: 0.8; }
 
     .footer-row {
       display: flex;
@@ -475,20 +420,9 @@
       color: var(--text-muted);
     }
 
-    /* Empty state */
-    .empty-card {
-      text-align: center;
-      padding: 34px 20px;
-      align-items: center;
-      justify-content: center;
-    }
-    .empty-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin: 0;
-    }
+    .empty-card { text-align: center; padding: 34px 20px; align-items: center; justify-content: center; }
+    .empty-title { font-size: 1.3rem; font-weight: 800; margin: 0; }
 
-    /* Modal / Drawer */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -499,9 +433,7 @@
       padding: 12px;
       z-index: 40;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface);
       width: 100%;
@@ -512,23 +444,35 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-height: 85dvh;
+      max-height: 88dvh;
       overflow-y: auto;
     }
-    .modal-header {
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-title { margin: 0; font-size: 1.05rem; font-weight: 800; }
+
+    .sync-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
     }
-    .modal-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
+    .field-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 3px; }
+    .text-input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
     }
+
     textarea.json-box {
       width: 100%;
-      min-height: 160px;
+      min-height: 120px;
       font-family: ui-monospace, "SF Mono", Menlo, monospace;
       font-size: 0.8rem;
       padding: 10px;
@@ -537,11 +481,7 @@
       background: var(--surface-alt);
       color: var(--text);
     }
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .primary-pill-btn {
       border: 0;
       background: #111827;
@@ -570,9 +510,7 @@
       transition: opacity 180ms ease;
       z-index: 60;
     }
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body data-scale="ap">
@@ -583,12 +521,13 @@
         <span id="modePill" class="mode-pill blind">100% Blind</span>
       </div>
       <div class="controls-row">
+        <button type="button" id="syncPill" class="sync-pill">Local Only</button>
         <div class="seg-group" role="group" aria-label="Text size">
           <button type="button" class="seg-btn" data-scale-btn="a">A</button>
           <button type="button" class="seg-btn active" data-scale-btn="ap">A+</button>
           <button type="button" class="seg-btn" data-scale-btn="app">A++</button>
         </div>
-        <button type="button" class="util-btn" id="openIoBtn">JSON</button>
+        <button type="button" class="util-btn" id="openIoBtn">Sync / JSON</button>
       </div>
     </header>
 
@@ -631,11 +570,27 @@
   <div class="modal-backdrop" id="ioModal" role="dialog" aria-modal="true" aria-labelledby="ioTitle">
     <div class="modal">
       <div class="modal-header">
-        <h2 class="modal-title" id="ioTitle">Import / Export JSON</h2>
+        <h2 class="modal-title" id="ioTitle">Cloud Auto-Sync &amp; JSON</h2>
         <button type="button" class="util-btn" id="closeIoBtn">Close</button>
       </div>
+
+      <div class="sync-panel">
+        <div>
+          <label class="field-label" for="apiUrlInput">Standalone Worker URL</label>
+          <input type="url" id="apiUrlInput" class="text-input" placeholder="https://quick-triage-api.<subdomain>.workers.dev" />
+        </div>
+        <div>
+          <label class="field-label" for="apiTokenInput">Personal Sync Token (stored locally in Safari only)</label>
+          <input type="password" id="apiTokenInput" class="text-input" placeholder="Paste token once to enable auto-sync" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="primary-pill-btn" id="saveSyncBtn">Save &amp; Sync Now</button>
+          <button type="button" class="util-btn" id="clearSyncBtn">Disconnect</button>
+        </div>
+      </div>
+
       <div class="modal-actions">
-        <label class="primary-pill-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
+        <label class="util-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
           Load JSON File
           <input type="file" id="fileInput" accept=".json,application/json" style="display:none;" />
         </label>
@@ -654,7 +609,9 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "quick_triage_deck_v2";
+      const STORAGE_KEY = "quick_triage_deck_v3";
+      const SYNC_KEY = "quick_triage_sync_v1";
+      const DEFAULT_API_URL = "https://quick-triage-api.carloscomail.workers.dev";
 
       const QUEUE_CONFIG = {
         blind_label: {
@@ -701,26 +658,6 @@
             masked_text: "Keep {{X}} synchronized with {{Y}} whenever new endpoints are added.",
             raw_text: "Keep `src/legacy/old_router.ts` synchronized with `docs/api_v1.md` whenever new endpoints are added.",
             mask_map: { "{{X}}": "`src/legacy/old_router.ts`", "{{Y}}": "`docs/api_v1.md`" }
-          },
-          {
-            id: "rot_003",
-            queue: "blind_label",
-            repo: "sample/repo-c",
-            file: "AGENTS.md",
-            heading: "Style",
-            masked_text: "Write clean, idiomatic {{X}} code and follow best practices across {{Y}}.",
-            raw_text: "Write clean, idiomatic TypeScript code and follow best practices across `packages/web/`.",
-            mask_map: { "{{X}}": "TypeScript", "{{Y}}": "`packages/web/`" }
-          },
-          {
-            id: "rot_004",
-            queue: "blind_label",
-            repo: "sample/repo-d",
-            file: "CLAUDE.md",
-            heading: "Migrations",
-            masked_text: "Never edit committed {{X}} files; generate a new {{Y}} migration instead.",
-            raw_text: "Never edit committed `migrations/*.sql` files; generate a new Alembic migration instead.",
-            mask_map: { "{{X}}": "`migrations/*.sql`", "{{Y}}": "Alembic" }
           }
         ],
         rechecks: [
@@ -734,28 +671,6 @@
             detail: "Rule: Zero em-dashes in rendered UI/doc prose; zero raw HTML/LaTeX leaks; no pronouns in derivations.",
             suggested: "keep",
             suggestion_reason: "Zero em-dashes kept lecture decks and workbenches clean; overrides were informal emails only."
-          },
-          {
-            id: "gate_context_hygiene",
-            queue: "rechecks",
-            gate_id: "context_hygiene_and_isolation",
-            tier: "workflow",
-            trigger: "90d TTL review",
-            text: "Still offload heavy audits to isolated workers and flag fresh-session handoffs early?",
-            detail: "Applies to all regimes. Prevents main-chat context degradation on multi-file audits.",
-            suggested: "keep",
-            suggestion_reason: "0 overrides in the last 90 days; consistently reduces context rot."
-          },
-          {
-            id: "gate_pfd_purity",
-            queue: "rechecks",
-            gate_id: "iso_10628_pfd_purity",
-            tier: "domain",
-            trigger: "180d TTL review",
-            text: "Still require strict ISO 10628-2 line-art PFDs with zero P&ID actuators?",
-            detail: "Applies to workbench_app, lecture_slide, faculty_deck (skipped on quick_proto).",
-            suggested: "keep",
-            suggestion_reason: "Already scoped out of quick_proto so it adds zero friction to prototypes."
           }
         ],
         inbox: [
@@ -765,31 +680,18 @@
             scope: "skill:agent-bridge-orchestrator",
             tag: "workflow",
             text: "Never retry a failed local WSL2 wake more than twice before escalating.",
-            detail: "Candidate skill patch staged from overnight run logs (scope: skill:agent-bridge-orchestrator).",
+            detail: "Candidate skill patch staged from overnight run logs.",
             suggested: "promote_rule",
             suggestion_reason: "Prevents retry loops without bloating the global Preference Kernel core."
-          },
-          {
-            id: "inbox_002",
-            queue: "inbox",
-            scope: "global",
-            tag: "shadow_benchmark",
-            text: "Build an interactive distillation workbench with live VLE solver and unified IOW/SOL thresholds.",
-            detail: "Sanitized Shadow Counterfactual spec (regime: workbench_app, 10 gates evaluated, 3 turns to accept).",
-            suggested: "promote_rule",
-            suggestion_reason: "Clean sanitized spec ready to bucket into the workbench benchmark suite."
-          },
-          {
-            id: "inbox_003",
-            queue: "inbox",
-            scope: "global",
-            tag: "one-off",
-            text: "Use dark slate theme for a one-time evening demo slide.",
-            detail: "One-off override from a single session; conflicts with Daylight Engineering Paper theme.",
-            suggested: "reject_or_archive",
-            suggestion_reason: "Single-session exception; archiving keeps regime themes consistent."
           }
         ]
+      };
+
+      let syncConfig = {
+        apiUrl: DEFAULT_API_URL.startsWith("https://") ? DEFAULT_API_URL : "",
+        token: "",
+        status: "local",
+        pendingOps: []
       };
 
       let state = {
@@ -798,13 +700,34 @@
         peekRaw: false,
         cardShownAt: Date.now(),
         queues: JSON.parse(JSON.stringify(DEMO_DATA)),
-        decisions: {
-          blind_label: {},
-          rechecks: {},
-          inbox: {}
-        },
+        decisions: { blind_label: {}, rechecks: {}, inbox: {} },
         history: []
       };
+
+      function saveSyncConfig() {
+        try {
+          localStorage.setItem(SYNC_KEY, JSON.stringify({
+            apiUrl: syncConfig.apiUrl,
+            token: syncConfig.token,
+            pendingOps: syncConfig.pendingOps.slice(-200)
+          }));
+        } catch (err) {}
+      }
+
+      function loadSyncConfig() {
+        try {
+          const raw = localStorage.getItem(SYNC_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.apiUrl) syncConfig.apiUrl = parsed.apiUrl;
+            if (parsed.token) syncConfig.token = parsed.token;
+            if (Array.isArray(parsed.pendingOps)) syncConfig.pendingOps = parsed.pendingOps;
+          }
+        } catch (err) {}
+        if (!syncConfig.apiUrl && DEFAULT_API_URL.startsWith("https://")) {
+          syncConfig.apiUrl = DEFAULT_API_URL;
+        }
+      }
 
       function saveState() {
         try {
@@ -815,9 +738,7 @@
             decisions: state.decisions,
             history: state.history.slice(-100)
           }));
-        } catch (err) {
-          // Ignore storage quota or sandbox restrictions
-        }
+        } catch (err) {}
       }
 
       function loadState() {
@@ -840,9 +761,121 @@
             };
             state.history = Array.isArray(parsed.history) ? parsed.history : [];
           }
-        } catch (err) {
-          // Fall back to demo data
+        } catch (err) {}
+      }
+
+      function isCloudReady() {
+        return Boolean(syncConfig.apiUrl && syncConfig.apiUrl.startsWith("https://") && syncConfig.token);
+      }
+
+      function updateSyncPill() {
+        const pill = document.getElementById("syncPill");
+        if (!isCloudReady()) {
+          pill.textContent = "Local Only";
+          pill.className = "sync-pill";
+          return;
         }
+        if (syncConfig.pendingOps.length > 0) {
+          pill.textContent = "Queued (" + syncConfig.pendingOps.length + ")";
+          pill.className = "sync-pill queued";
+        } else if (syncConfig.status === "syncing") {
+          pill.textContent = "Syncing...";
+          pill.className = "sync-pill";
+        } else if (syncConfig.status === "error") {
+          pill.textContent = "Sync Error";
+          pill.className = "sync-pill error";
+        } else {
+          pill.textContent = "Synced";
+          pill.className = "sync-pill synced";
+        }
+      }
+
+      async function apiFetch(path, method, bodyObj) {
+        const url = syncConfig.apiUrl.replace(/\/+$/, "") + path;
+        const opts = {
+          method: method,
+          headers: {
+            "Authorization": "Bearer " + syncConfig.token,
+            "Content-Type": "application/json"
+          }
+        };
+        if (bodyObj !== undefined) {
+          opts.body = JSON.stringify(bodyObj);
+        }
+        const resp = await fetch(url, opts);
+        if (!resp.ok) {
+          throw new Error("HTTP " + resp.status);
+        }
+        return resp.json();
+      }
+
+      async function flushPendingOps() {
+        if (!isCloudReady() || syncConfig.pendingOps.length === 0) {
+          updateSyncPill();
+          return;
+        }
+        syncConfig.status = "syncing";
+        updateSyncPill();
+        const remaining = [];
+        for (let i = 0; i < syncConfig.pendingOps.length; i++) {
+          const op = syncConfig.pendingOps[i];
+          try {
+            if (op.type === "upsert") {
+              await apiFetch("/api/triage/decision", "POST", op.payload);
+            } else if (op.type === "delete") {
+              await apiFetch("/api/triage/decision", "DELETE", op.payload);
+            }
+          } catch (err) {
+            remaining.push.apply(remaining, syncConfig.pendingOps.slice(i));
+            syncConfig.status = "error";
+            break;
+          }
+        }
+        syncConfig.pendingOps = remaining;
+        if (remaining.length === 0) {
+          syncConfig.status = "synced";
+        }
+        saveSyncConfig();
+        updateSyncPill();
+      }
+
+      async function pullRemoteState(showNotice) {
+        if (!isCloudReady()) {
+          updateSyncPill();
+          return;
+        }
+        syncConfig.status = "syncing";
+        updateSyncPill();
+        try {
+          await flushPendingOps();
+          const data = await apiFetch("/api/triage/state", "GET");
+          if (data && data.queues) {
+            ["blind_label", "rechecks", "inbox"].forEach(function (q) {
+              if (Array.isArray(data.queues[q]) && data.queues[q].length > 0) {
+                state.queues[q] = data.queues[q];
+              }
+              if (data.decisions && data.decisions[q]) {
+                state.decisions[q] = Object.assign({}, data.decisions[q], state.decisions[q]);
+              }
+            });
+            saveState();
+            render();
+          }
+          syncConfig.status = "synced";
+          if (showNotice) showToast("Synced with Cloudflare D1");
+        } catch (err) {
+          syncConfig.status = "error";
+          if (showNotice) showToast("Sync failed: check URL or token");
+        }
+        updateSyncPill();
+      }
+
+      function enqueueCloudOp(type, payload) {
+        if (!isCloudReady()) return;
+        syncConfig.pendingOps.push({ type: type, payload: payload });
+        saveSyncConfig();
+        updateSyncPill();
+        flushPendingOps();
       }
 
       function escapeHtml(str) {
@@ -857,8 +890,7 @@
       function renderMaskedHtml(text) {
         const safe = escapeHtml(text);
         return safe.replace(/\{\{([XYZW])\}\}/g, function (_, letter) {
-          const cls = letter.toLowerCase();
-          return '<span class="mask-chip ' + cls + '">' + letter + "</span>";
+          return '<span class="mask-chip ' + letter.toLowerCase() + '">' + letter + "</span>";
         });
       }
 
@@ -873,9 +905,7 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(function () {
-          el.classList.remove("show");
-        }, 1900);
+        showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2000);
       }
 
       function applyScale(scale) {
@@ -895,7 +925,6 @@
         const doneCount = allItems.length - pending.length;
         const current = pending[0] || null;
 
-        // Mode pill
         const modePill = document.getElementById("modePill");
         if (cfg.blind) {
           modePill.textContent = "100% Blind";
@@ -905,7 +934,6 @@
           modePill.className = "mode-pill personal";
         }
 
-        // Tab counts & active state
         Object.keys(QUEUE_CONFIG).forEach(function (k) {
           const rem = getPendingItems(k).length;
           const cEl = document.getElementById("count-" + k);
@@ -914,22 +942,19 @@
           if (tBtn) tBtn.classList.toggle("active", k === tab);
         });
 
-        // Progress bar
         document.getElementById("progressLabel").textContent = doneCount + " / " + allItems.length + " done";
         const pct = allItems.length > 0 ? Math.round((doneCount / allItems.length) * 100) : 0;
         document.getElementById("progressFill").style.width = pct + "%";
         document.getElementById("queueStatsLabel").textContent = pending.length + " left";
 
-        // Card rendering
         const stage = document.getElementById("cardStage");
         if (!current) {
           stage.innerHTML =
             '<div class="card empty-card">' +
               '<p class="empty-title">' + escapeHtml(cfg.label) + " queue complete</p>" +
-              '<p class="card-sub">All ' + allItems.length + " items in this queue are labeled. Tap JSON to export decisions or switch tabs.</p>" +
+              '<p class="card-sub">All ' + allItems.length + " items in this queue are labeled.</p>" +
             "</div>";
         } else if (cfg.blind) {
-          // STRICTLY 100% BLIND: ignore any suggested/ai fields even if present in imported JSON
           const showRaw = state.peekRaw && current.raw_text;
           const bodyHtml = showRaw
             ? escapeHtml(current.raw_text)
@@ -959,14 +984,12 @@
             });
           }
         } else {
-          // PERSONAL WORKFLOW (Rechecks & Inbox): Never masked, real domain wording + AI Suggested badge
           const tags = [];
           if (current.tier) tags.push(current.tier);
           if (current.trigger) tags.push(current.trigger);
           if (current.scope) tags.push(current.scope);
           if (current.tag) tags.push(current.tag);
           const tagHtml = tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("");
-
           const mainText = current.text || current.question || current.raw_text || "";
           const detailHtml = current.detail ? '<p class="card-sub">' + escapeHtml(current.detail) + "</p>" : "";
           const rationaleHtml = current.suggestion_reason
@@ -985,14 +1008,12 @@
             "</article>";
         }
 
-        // Thumb action buttons
-        // Strict rule: Blind Label NEVER gets Suggested badge or highlight
         const suggestedVal = (!cfg.blind && current && current.suggested) ? current.suggested : null;
         renderActionButton("btnLeft", cfg.left, suggestedVal, !current);
         renderActionButton("btnRight", cfg.right, suggestedVal, !current);
         renderActionButton("btnSkip", cfg.skip, suggestedVal, !current);
-
         document.getElementById("undoBtn").disabled = state.history.length === 0;
+        updateSyncPill();
       }
 
       function renderActionButton(elId, spec, suggestedVal, disabled) {
@@ -1013,15 +1034,13 @@
         if (!current) return;
 
         const now = Date.now();
-        const elapsedMs = Math.max(0, now - state.cardShownAt);
         const entry = {
           id: current.id,
           queue: tab,
           choice: choiceValue,
           decided_at: new Date(now).toISOString(),
-          elapsed_ms: elapsedMs
+          elapsed_ms: Math.max(0, now - state.cardShownAt)
         };
-
         if (cfg.blind) {
           entry.peeked_raw = Boolean(state.peekRaw);
         } else if (current.suggested) {
@@ -1035,6 +1054,7 @@
         state.cardShownAt = Date.now();
         saveState();
         render();
+        enqueueCloudOp("upsert", entry);
       }
 
       function undoLast() {
@@ -1048,6 +1068,7 @@
         state.cardShownAt = Date.now();
         saveState();
         render();
+        enqueueCloudOp("delete", { queue: last.tab, id: last.id });
         showToast("Undid last label");
       }
 
@@ -1059,12 +1080,13 @@
         state.cardShownAt = Date.now();
         saveState();
         render();
+        enqueueCloudOp("delete", { queue: tab, reset_queue: true });
         showToast("Queue reset");
       }
 
       function buildExportPayload() {
         return {
-          schema: "quick_triage_export_v2",
+          schema: "quick_triage_export_v3",
           exported_at: new Date().toISOString(),
           decisions: state.decisions
         };
@@ -1074,7 +1096,6 @@
         const parsed = JSON.parse(rawText);
         let importedCount = 0;
 
-        // Case 1: sample_100.json from instruction_rot_pilot.py ({ items: [...] })
         if (parsed && Array.isArray(parsed.items)) {
           state.queues.blind_label = parsed.items.map(function (it, idx) {
             return {
@@ -1097,7 +1118,6 @@
           state.activeTab = "blind_label";
           importedCount = parsed.length;
         } else if (parsed && typeof parsed === "object") {
-          // Case 2: multi-queue bundle or preference_gate.py JSON output
           if (Array.isArray(parsed.blind_label)) {
             state.queues.blind_label = parsed.blind_label;
             state.decisions.blind_label = {};
@@ -1107,21 +1127,6 @@
             state.queues.rechecks = parsed.rechecks;
             state.decisions.rechecks = {};
             importedCount += parsed.rechecks.length;
-          } else if (Array.isArray(parsed.due_rechecks)) {
-            state.queues.rechecks = parsed.due_rechecks.map(function (r, idx) {
-              return {
-                id: r.gate_id || "recheck_" + idx,
-                queue: "rechecks",
-                gate_id: r.gate_id,
-                tier: r.tier || "gate",
-                trigger: r.trigger || "due",
-                text: r.question || r.recheck_question || "",
-                suggested: r.suggested || "keep",
-                suggestion_reason: r.suggestion_reason || "Default recommendation from Preference Kernel."
-              };
-            });
-            state.decisions.rechecks = {};
-            importedCount += state.queues.rechecks.length;
           }
           if (Array.isArray(parsed.inbox)) {
             state.queues.inbox = parsed.inbox;
@@ -1130,9 +1135,7 @@
           }
         }
 
-        if (importedCount === 0) {
-          throw new Error("No recognized queue items found in JSON.");
-        }
+        if (importedCount === 0) throw new Error("No recognized queue items found.");
         state.peekRaw = false;
         state.cardShownAt = Date.now();
         saveState();
@@ -1140,11 +1143,8 @@
         showToast("Imported " + importedCount + " items");
       }
 
-      // Wire events
       document.querySelectorAll("[data-scale-btn]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyScale(btn.getAttribute("data-scale-btn"));
-        });
+        btn.addEventListener("click", function () { applyScale(btn.getAttribute("data-scale-btn")); });
       });
 
       document.querySelectorAll("[data-tab]").forEach(function (btn) {
@@ -1157,31 +1157,51 @@
         });
       });
 
-      document.getElementById("btnLeft").addEventListener("click", function () {
-        recordDecision(QUEUE_CONFIG[state.activeTab].left.value);
-      });
-      document.getElementById("btnRight").addEventListener("click", function () {
-        recordDecision(QUEUE_CONFIG[state.activeTab].right.value);
-      });
-      document.getElementById("btnSkip").addEventListener("click", function () {
-        recordDecision(QUEUE_CONFIG[state.activeTab].skip.value);
-      });
+      document.getElementById("btnLeft").addEventListener("click", function () { recordDecision(QUEUE_CONFIG[state.activeTab].left.value); });
+      document.getElementById("btnRight").addEventListener("click", function () { recordDecision(QUEUE_CONFIG[state.activeTab].right.value); });
+      document.getElementById("btnSkip").addEventListener("click", function () { recordDecision(QUEUE_CONFIG[state.activeTab].skip.value); });
       document.getElementById("undoBtn").addEventListener("click", undoLast);
       document.getElementById("resetQueueBtn").addEventListener("click", resetActiveQueue);
 
-      // Modal controls
       const ioModal = document.getElementById("ioModal");
       const jsonTextarea = document.getElementById("jsonTextarea");
+      const apiUrlInput = document.getElementById("apiUrlInput");
+      const apiTokenInput = document.getElementById("apiTokenInput");
 
-      document.getElementById("openIoBtn").addEventListener("click", function () {
+      function openModal() {
+        apiUrlInput.value = syncConfig.apiUrl || "";
+        apiTokenInput.value = syncConfig.token || "";
         jsonTextarea.value = JSON.stringify(buildExportPayload(), null, 2);
         ioModal.classList.add("open");
+      }
+
+      document.getElementById("openIoBtn").addEventListener("click", openModal);
+      document.getElementById("syncPill").addEventListener("click", function () {
+        if (isCloudReady()) {
+          pullRemoteState(true);
+        } else {
+          openModal();
+        }
       });
-      document.getElementById("closeIoBtn").addEventListener("click", function () {
+      document.getElementById("closeIoBtn").addEventListener("click", function () { ioModal.classList.remove("open"); });
+      ioModal.addEventListener("click", function (e) { if (e.target === ioModal) ioModal.classList.remove("open"); });
+
+      document.getElementById("saveSyncBtn").addEventListener("click", function () {
+        syncConfig.apiUrl = apiUrlInput.value.trim().replace(/\/+$/, "");
+        syncConfig.token = apiTokenInput.value.trim();
+        saveSyncConfig();
         ioModal.classList.remove("open");
+        pullRemoteState(true);
       });
-      ioModal.addEventListener("click", function (e) {
-        if (e.target === ioModal) ioModal.classList.remove("open");
+
+      document.getElementById("clearSyncBtn").addEventListener("click", function () {
+        syncConfig.token = "";
+        syncConfig.pendingOps = [];
+        syncConfig.status = "local";
+        saveSyncConfig();
+        apiTokenInput.value = "";
+        updateSyncPill();
+        showToast("Disconnected from cloud sync");
       });
 
       document.getElementById("fileInput").addEventListener("change", function (e) {
@@ -1252,25 +1272,15 @@
         showToast("Demo deck restored");
       });
 
-      // Keyboard shortcuts for desktop testing
-      document.addEventListener("keydown", function (e) {
-        if (ioModal.classList.contains("open")) return;
-        if (e.key === "ArrowLeft") {
-          recordDecision(QUEUE_CONFIG[state.activeTab].left.value);
-        } else if (e.key === "ArrowRight") {
-          recordDecision(QUEUE_CONFIG[state.activeTab].right.value);
-        } else if (e.key === "ArrowDown" || e.key === " ") {
-          e.preventDefault();
-          recordDecision(QUEUE_CONFIG[state.activeTab].skip.value);
-        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
-          e.preventDefault();
-          undoLast();
-        }
-      });
+      window.addEventListener("online", function () { flushPendingOps(); });
 
+      loadSyncConfig();
       loadState();
       applyScale(state.scale);
       render();
+      if (isCloudReady()) {
+        pullRemoteState(false);
+      }
     })();
   </script>
 </body>
