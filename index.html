@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Quick Triage" />
+  <title>Quick Triage Deck</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --border: #d8dee6;
+      --border-strong: #b8c2cf;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #93c5fd;
+      --left-bg: #fff5f5;
+      --left-border: #fca5a5;
+      --left-text: #991b1b;
+      --right-bg: #f0fdf4;
+      --right-border: #86efac;
+      --right-text: #166534;
+      --skip-bg: #f3f4f6;
+      --skip-border: #d1d5db;
+      --skip-text: #374151;
+      --suggested-bg: #1d4ed8;
+      --suggested-text: #ffffff;
+      --chip-x-bg: #dbeafe;
+      --chip-x-fg: #1e40af;
+      --chip-y-bg: #fef3c7;
+      --chip-y-fg: #92400e;
+      --chip-z-bg: #ede9fe;
+      --chip-z-fg: #5b21b6;
+      --chip-w-bg: #dcfce7;
+      --chip-w-fg: #166534;
+      --radius: 16px;
+      --card-font: 1.25rem;
+      --card-line: 1.5;
+    }
+
+    body[data-scale="a"] {
+      --card-font: 1.25rem;
+      --card-line: 1.5;
+    }
+    body[data-scale="ap"] {
+      --card-font: 1.55rem;
+      --card-line: 1.45;
+    }
+    body[data-scale="app"] {
+      --card-font: 1.9rem;
+      --card-line: 1.38;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)) 14px;
+      gap: 12px;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .mode-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+    .mode-pill.blind {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+    .mode-pill.personal {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .util-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 6px 11px;
+      border-radius: 10px;
+      min-height: 38px;
+      cursor: pointer;
+    }
+    .util-btn:active {
+      background: var(--surface-alt);
+    }
+
+    /* Queue tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .tab-btn.active .tab-count {
+      background: #111827;
+      color: #ffffff;
+    }
+
+    /* Progress bar */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      gap: 10px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: #111827;
+      width: 0%;
+      transition: width 180ms ease;
+    }
+
+    /* Main card */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 270px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .card-text {
+      font-size: var(--card-font);
+      line-height: var(--card-line);
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .card-sub {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border-left: 3px solid var(--border-strong);
+    }
+
+    .rationale-box {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: #1e3a8a;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .rationale-label {
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--suggested-bg);
+      color: var(--suggested-text);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Masked entity chips (Blind Label only) */
+    .mask-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+      font-weight: 800;
+      font-size: 0.84em;
+      padding: 1px 8px;
+      margin: 0 2px;
+      border-radius: 8px;
+      vertical-align: baseline;
+      letter-spacing: 0.02em;
+    }
+    .mask-chip.x { background: var(--chip-x-bg); color: var(--chip-x-fg); }
+    .mask-chip.y { background: var(--chip-y-bg); color: var(--chip-y-fg); }
+    .mask-chip.z { background: var(--chip-z-bg); color: var(--chip-z-fg); }
+    .mask-chip.w { background: var(--chip-w-bg); color: var(--chip-w-fg); }
+
+    .peek-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .peek-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      min-height: 40px;
+      cursor: pointer;
+    }
+    .peek-btn.active {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+
+    .blind-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Oversized thumb action deck */
+    .thumb-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .primary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      position: relative;
+      border-radius: 16px;
+      padding: 20px 12px;
+      min-height: 78px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 90ms ease, box-shadow 120ms ease;
+    }
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-left {
+      background: var(--left-bg);
+      border: 2px solid var(--left-border);
+      color: var(--left-text);
+    }
+    .btn-right {
+      background: var(--right-bg);
+      border: 2px solid var(--right-border);
+      color: var(--right-text);
+    }
+    .btn-skip {
+      background: var(--skip-bg);
+      border: 1.5px solid var(--skip-border);
+      color: var(--skip-text);
+      min-height: 54px;
+      padding: 12px;
+      font-size: 1rem;
+      flex-direction: row;
+      gap: 10px;
+    }
+
+    .action-btn.is-suggested {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18);
+    }
+
+    .suggested-badge {
+      position: absolute;
+      top: -11px;
+      right: 12px;
+      background: var(--suggested-bg);
+      color: var(--suggested-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 2px 4px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Empty state */
+    .empty-card {
+      text-align: center;
+      padding: 34px 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .empty-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      z-index: 40;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 640px;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 85dvh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    textarea.json-box {
+      width: 100%;
+      min-height: 160px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.8rem;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .primary-pill-btn {
+      border: 0;
+      background: #111827;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      min-height: 42px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+      z-index: 60;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body data-scale="ap">
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span>Quick Triage</span>
+        <span id="modePill" class="mode-pill blind">100% Blind</span>
+      </div>
+      <div class="controls-row">
+        <div class="seg-group" role="group" aria-label="Text size">
+          <button type="button" class="seg-btn" data-scale-btn="a">A</button>
+          <button type="button" class="seg-btn active" data-scale-btn="ap">A+</button>
+          <button type="button" class="seg-btn" data-scale-btn="app">A++</button>
+        </div>
+        <button type="button" class="util-btn" id="openIoBtn">JSON</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Triage queues">
+      <button type="button" class="tab-btn active" role="tab" data-tab="blind_label">
+        <span>Blind Label</span>
+        <span class="tab-count" id="count-blind_label">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-tab="rechecks">
+        <span>Rechecks</span>
+        <span class="tab-count" id="count-rechecks">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" data-tab="inbox">
+        <span>Inbox</span>
+        <span class="tab-count" id="count-inbox">0</span>
+      </button>
+    </nav>
+
+    <section class="progress-row" aria-label="Queue progress">
+      <span id="progressLabel">0 / 0 done</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="queueStatsLabel"></span>
+    </section>
+
+    <section class="stage" id="cardStage" aria-live="polite"></section>
+
+    <section class="thumb-deck" id="thumbDeck">
+      <div class="primary-actions">
+        <button type="button" class="action-btn btn-left" id="btnLeft"></button>
+        <button type="button" class="action-btn btn-right" id="btnRight"></button>
+      </div>
+      <button type="button" class="action-btn btn-skip" id="btnSkip"></button>
+      <div class="footer-row">
+        <button type="button" class="util-btn" id="undoBtn">Undo Last</button>
+        <button type="button" class="util-btn" id="resetQueueBtn">Reset Queue</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="ioModal" role="dialog" aria-modal="true" aria-labelledby="ioTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="ioTitle">Import / Export JSON</h2>
+        <button type="button" class="util-btn" id="closeIoBtn">Close</button>
+      </div>
+      <div class="modal-actions">
+        <label class="primary-pill-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
+          Load JSON File
+          <input type="file" id="fileInput" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button type="button" class="util-btn" id="exportDownloadBtn">Download Decisions</button>
+        <button type="button" class="util-btn" id="copyExportBtn">Copy Decisions</button>
+      </div>
+      <textarea id="jsonTextarea" class="json-box" placeholder="Paste sample_100.json or a multi-queue bundle here, then tap Apply Pasted JSON."></textarea>
+      <div class="modal-actions">
+        <button type="button" class="primary-pill-btn" id="applyPasteBtn">Apply Pasted JSON</button>
+        <button type="button" class="util-btn" id="loadSampleBtn">Restore Demo Deck</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "quick_triage_deck_v2";
+
+      const QUEUE_CONFIG = {
+        blind_label: {
+          label: "Blind Label",
+          blind: true,
+          left: { value: "rot_or_bloat", title: "Rot / Bloat", sub: "Stale, redundant, or vague" },
+          right: { value: "valid_keep", title: "Valid / Keep", sub: "Actionable and grounded" },
+          skip: { value: "skip", title: "Skip / Unsure" }
+        },
+        rechecks: {
+          label: "Rechecks",
+          blind: false,
+          left: { value: "relax", title: "Relax Gate", sub: "Set inactive for now" },
+          right: { value: "keep", title: "Keep Gate", sub: "Refresh TTL timer" },
+          skip: { value: "skip", title: "Skip (Defer 30d)" }
+        },
+        inbox: {
+          label: "Inbox",
+          blind: false,
+          left: { value: "reject_or_archive", title: "Archive / Drop", sub: "Do not promote" },
+          right: { value: "promote_rule", title: "Promote / Bucket", sub: "Stage for Kernel or replay" },
+          skip: { value: "skip", title: "Skip for Later" }
+        }
+      };
+
+      const DEMO_DATA = {
+        blind_label: [
+          {
+            id: "rot_001",
+            queue: "blind_label",
+            repo: "sample/repo-a",
+            file: "AGENTS.md",
+            heading: "Testing",
+            masked_text: "Always run {{X}} before modifying {{Y}} in {{Z}}.",
+            raw_text: "Always run `pytest -q tests/unit` before modifying `src/core/solver.py` in Python.",
+            mask_map: { "{{X}}": "`pytest -q tests/unit`", "{{Y}}": "`src/core/solver.py`", "{{Z}}": "Python" }
+          },
+          {
+            id: "rot_002",
+            queue: "blind_label",
+            repo: "sample/repo-b",
+            file: "CLAUDE.md",
+            heading: "Routing",
+            masked_text: "Keep {{X}} synchronized with {{Y}} whenever new endpoints are added.",
+            raw_text: "Keep `src/legacy/old_router.ts` synchronized with `docs/api_v1.md` whenever new endpoints are added.",
+            mask_map: { "{{X}}": "`src/legacy/old_router.ts`", "{{Y}}": "`docs/api_v1.md`" }
+          },
+          {
+            id: "rot_003",
+            queue: "blind_label",
+            repo: "sample/repo-c",
+            file: "AGENTS.md",
+            heading: "Style",
+            masked_text: "Write clean, idiomatic {{X}} code and follow best practices across {{Y}}.",
+            raw_text: "Write clean, idiomatic TypeScript code and follow best practices across `packages/web/`.",
+            mask_map: { "{{X}}": "TypeScript", "{{Y}}": "`packages/web/`" }
+          },
+          {
+            id: "rot_004",
+            queue: "blind_label",
+            repo: "sample/repo-d",
+            file: "CLAUDE.md",
+            heading: "Migrations",
+            masked_text: "Never edit committed {{X}} files; generate a new {{Y}} migration instead.",
+            raw_text: "Never edit committed `migrations/*.sql` files; generate a new Alembic migration instead.",
+            mask_map: { "{{X}}": "`migrations/*.sql`", "{{Y}}": "Alembic" }
+          }
+        ],
+        rechecks: [
+          {
+            id: "gate_clean_prose",
+            queue: "rechecks",
+            gate_id: "clean_plain_us_prose",
+            tier: "style",
+            trigger: "2 overrides",
+            text: "Still want zero em-dashes in rendered UI and doc prose, or okay to relax?",
+            detail: "Rule: Zero em-dashes in rendered UI/doc prose; zero raw HTML/LaTeX leaks; no pronouns in derivations.",
+            suggested: "keep",
+            suggestion_reason: "Zero em-dashes kept lecture decks and workbenches clean; overrides were informal emails only."
+          },
+          {
+            id: "gate_context_hygiene",
+            queue: "rechecks",
+            gate_id: "context_hygiene_and_isolation",
+            tier: "workflow",
+            trigger: "90d TTL review",
+            text: "Still offload heavy audits to isolated workers and flag fresh-session handoffs early?",
+            detail: "Applies to all regimes. Prevents main-chat context degradation on multi-file audits.",
+            suggested: "keep",
+            suggestion_reason: "0 overrides in the last 90 days; consistently reduces context rot."
+          },
+          {
+            id: "gate_pfd_purity",
+            queue: "rechecks",
+            gate_id: "iso_10628_pfd_purity",
+            tier: "domain",
+            trigger: "180d TTL review",
+            text: "Still require strict ISO 10628-2 line-art PFDs with zero P&ID actuators?",
+            detail: "Applies to workbench_app, lecture_slide, faculty_deck (skipped on quick_proto).",
+            suggested: "keep",
+            suggestion_reason: "Already scoped out of quick_proto so it adds zero friction to prototypes."
+          }
+        ],
+        inbox: [
+          {
+            id: "inbox_001",
+            queue: "inbox",
+            scope: "skill:agent-bridge-orchestrator",
+            tag: "workflow",
+            text: "Never retry a failed local WSL2 wake more than twice before escalating.",
+            detail: "Candidate skill patch staged from overnight run logs (scope: skill:agent-bridge-orchestrator).",
+            suggested: "promote_rule",
+            suggestion_reason: "Prevents retry loops without bloating the global Preference Kernel core."
+          },
+          {
+            id: "inbox_002",
+            queue: "inbox",
+            scope: "global",
+            tag: "shadow_benchmark",
+            text: "Build an interactive distillation workbench with live VLE solver and unified IOW/SOL thresholds.",
+            detail: "Sanitized Shadow Counterfactual spec (regime: workbench_app, 10 gates evaluated, 3 turns to accept).",
+            suggested: "promote_rule",
+            suggestion_reason: "Clean sanitized spec ready to bucket into the workbench benchmark suite."
+          },
+          {
+            id: "inbox_003",
+            queue: "inbox",
+            scope: "global",
+            tag: "one-off",
+            text: "Use dark slate theme for a one-time evening demo slide.",
+            detail: "One-off override from a single session; conflicts with Daylight Engineering Paper theme.",
+            suggested: "reject_or_archive",
+            suggestion_reason: "Single-session exception; archiving keeps regime themes consistent."
+          }
+        ]
+      };
+
+      let state = {
+        activeTab: "blind_label",
+        scale: "ap",
+        peekRaw: false,
+        cardShownAt: Date.now(),
+        queues: JSON.parse(JSON.stringify(DEMO_DATA)),
+        decisions: {
+          blind_label: {},
+          rechecks: {},
+          inbox: {}
+        },
+        history: []
+      };
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            activeTab: state.activeTab,
+            scale: state.scale,
+            queues: state.queues,
+            decisions: state.decisions,
+            history: state.history.slice(-100)
+          }));
+        } catch (err) {
+          // Ignore storage quota or sandbox restrictions
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.queues) {
+            state.activeTab = QUEUE_CONFIG[parsed.activeTab] ? parsed.activeTab : "blind_label";
+            state.scale = ["a", "ap", "app"].includes(parsed.scale) ? parsed.scale : "ap";
+            state.queues = {
+              blind_label: Array.isArray(parsed.queues.blind_label) ? parsed.queues.blind_label : DEMO_DATA.blind_label,
+              rechecks: Array.isArray(parsed.queues.rechecks) ? parsed.queues.rechecks : DEMO_DATA.rechecks,
+              inbox: Array.isArray(parsed.queues.inbox) ? parsed.queues.inbox : DEMO_DATA.inbox
+            };
+            state.decisions = {
+              blind_label: parsed.decisions && parsed.decisions.blind_label ? parsed.decisions.blind_label : {},
+              rechecks: parsed.decisions && parsed.decisions.rechecks ? parsed.decisions.rechecks : {},
+              inbox: parsed.decisions && parsed.decisions.inbox ? parsed.decisions.inbox : {}
+            };
+            state.history = Array.isArray(parsed.history) ? parsed.history : [];
+          }
+        } catch (err) {
+          // Fall back to demo data
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderMaskedHtml(text) {
+        const safe = escapeHtml(text);
+        return safe.replace(/\{\{([XYZW])\}\}/g, function (_, letter) {
+          const cls = letter.toLowerCase();
+          return '<span class="mask-chip ' + cls + '">' + letter + "</span>";
+        });
+      }
+
+      function getPendingItems(tab) {
+        const items = state.queues[tab] || [];
+        const dec = state.decisions[tab] || {};
+        return items.filter(function (item) { return !dec[item.id]; });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove("show");
+        }, 1900);
+      }
+
+      function applyScale(scale) {
+        state.scale = scale;
+        document.body.setAttribute("data-scale", scale);
+        document.querySelectorAll("[data-scale-btn]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-scale-btn") === scale);
+        });
+        saveState();
+      }
+
+      function render() {
+        const tab = state.activeTab;
+        const cfg = QUEUE_CONFIG[tab];
+        const allItems = state.queues[tab] || [];
+        const pending = getPendingItems(tab);
+        const doneCount = allItems.length - pending.length;
+        const current = pending[0] || null;
+
+        // Mode pill
+        const modePill = document.getElementById("modePill");
+        if (cfg.blind) {
+          modePill.textContent = "100% Blind";
+          modePill.className = "mode-pill blind";
+        } else {
+          modePill.textContent = "Personal Workflow";
+          modePill.className = "mode-pill personal";
+        }
+
+        // Tab counts & active state
+        Object.keys(QUEUE_CONFIG).forEach(function (k) {
+          const rem = getPendingItems(k).length;
+          const cEl = document.getElementById("count-" + k);
+          if (cEl) cEl.textContent = String(rem);
+          const tBtn = document.querySelector('[data-tab="' + k + '"]');
+          if (tBtn) tBtn.classList.toggle("active", k === tab);
+        });
+
+        // Progress bar
+        document.getElementById("progressLabel").textContent = doneCount + " / " + allItems.length + " done";
+        const pct = allItems.length > 0 ? Math.round((doneCount / allItems.length) * 100) : 0;
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("queueStatsLabel").textContent = pending.length + " left";
+
+        // Card rendering
+        const stage = document.getElementById("cardStage");
+        if (!current) {
+          stage.innerHTML =
+            '<div class="card empty-card">' +
+              '<p class="empty-title">' + escapeHtml(cfg.label) + " queue complete</p>" +
+              '<p class="card-sub">All ' + allItems.length + " items in this queue are labeled. Tap JSON to export decisions or switch tabs.</p>" +
+            "</div>";
+        } else if (cfg.blind) {
+          // STRICTLY 100% BLIND: ignore any suggested/ai fields even if present in imported JSON
+          const showRaw = state.peekRaw && current.raw_text;
+          const bodyHtml = showRaw
+            ? escapeHtml(current.raw_text)
+            : renderMaskedHtml(current.masked_text || current.raw_text || current.text || "");
+          const metaLeft = '<span class="tag">' + escapeHtml(current.id) + "</span>" +
+            (current.heading ? '<span class="tag">' + escapeHtml(current.heading) + "</span>" : "");
+          const peekLabel = showRaw ? "Hide Raw" : "Peek Raw";
+
+          stage.innerHTML =
+            '<article class="card">' +
+              '<div class="card-meta">' +
+                '<div class="meta-tags">' + metaLeft + "</div>" +
+                '<span>' + (showRaw ? "Raw text visible" : "Masked X/Y/Z") + "</span>" +
+              "</div>" +
+              '<p class="card-text">' + bodyHtml + "</p>" +
+              '<div class="peek-row">' +
+                '<button type="button" class="peek-btn' + (showRaw ? " active" : "") + '" id="peekRawBtn">' + peekLabel + "</button>" +
+                '<span class="blind-note">Zero AI hints in Blind Label mode</span>' +
+              "</div>" +
+            "</article>";
+
+          const peekBtn = document.getElementById("peekRawBtn");
+          if (peekBtn) {
+            peekBtn.addEventListener("click", function () {
+              state.peekRaw = !state.peekRaw;
+              render();
+            });
+          }
+        } else {
+          // PERSONAL WORKFLOW (Rechecks & Inbox): Never masked, real domain wording + AI Suggested badge
+          const tags = [];
+          if (current.tier) tags.push(current.tier);
+          if (current.trigger) tags.push(current.trigger);
+          if (current.scope) tags.push(current.scope);
+          if (current.tag) tags.push(current.tag);
+          const tagHtml = tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + "</span>"; }).join("");
+
+          const mainText = current.text || current.question || current.raw_text || "";
+          const detailHtml = current.detail ? '<p class="card-sub">' + escapeHtml(current.detail) + "</p>" : "";
+          const rationaleHtml = current.suggestion_reason
+            ? '<div class="rationale-box"><span class="rationale-label">Suggested</span><span>' + escapeHtml(current.suggestion_reason) + "</span></div>"
+            : "";
+
+          stage.innerHTML =
+            '<article class="card">' +
+              '<div class="card-meta">' +
+                '<div class="meta-tags">' + tagHtml + "</div>" +
+                '<span>' + escapeHtml(current.gate_id || current.id) + "</span>" +
+              "</div>" +
+              '<p class="card-text">' + escapeHtml(mainText) + "</p>" +
+              detailHtml +
+              rationaleHtml +
+            "</article>";
+        }
+
+        // Thumb action buttons
+        // Strict rule: Blind Label NEVER gets Suggested badge or highlight
+        const suggestedVal = (!cfg.blind && current && current.suggested) ? current.suggested : null;
+        renderActionButton("btnLeft", cfg.left, suggestedVal, !current);
+        renderActionButton("btnRight", cfg.right, suggestedVal, !current);
+        renderActionButton("btnSkip", cfg.skip, suggestedVal, !current);
+
+        document.getElementById("undoBtn").disabled = state.history.length === 0;
+      }
+
+      function renderActionButton(elId, spec, suggestedVal, disabled) {
+        const btn = document.getElementById(elId);
+        const isSug = Boolean(suggestedVal && suggestedVal === spec.value);
+        btn.disabled = disabled;
+        btn.classList.toggle("is-suggested", isSug);
+        const badgeHtml = isSug ? '<span class="suggested-badge">Suggested</span>' : "";
+        const subHtml = spec.sub ? '<span class="btn-sub">' + escapeHtml(spec.sub) + "</span>" : "";
+        btn.innerHTML = badgeHtml + "<span>" + escapeHtml(spec.title) + "</span>" + subHtml;
+      }
+
+      function recordDecision(choiceValue) {
+        const tab = state.activeTab;
+        const cfg = QUEUE_CONFIG[tab];
+        const pending = getPendingItems(tab);
+        const current = pending[0];
+        if (!current) return;
+
+        const now = Date.now();
+        const elapsedMs = Math.max(0, now - state.cardShownAt);
+        const entry = {
+          id: current.id,
+          queue: tab,
+          choice: choiceValue,
+          decided_at: new Date(now).toISOString(),
+          elapsed_ms: elapsedMs
+        };
+
+        if (cfg.blind) {
+          entry.peeked_raw = Boolean(state.peekRaw);
+        } else if (current.suggested) {
+          entry.suggested = current.suggested;
+          entry.followed_suggestion = choiceValue === current.suggested;
+        }
+
+        state.decisions[tab][current.id] = entry;
+        state.history.push({ tab: tab, id: current.id });
+        state.peekRaw = false;
+        state.cardShownAt = Date.now();
+        saveState();
+        render();
+      }
+
+      function undoLast() {
+        if (state.history.length === 0) return;
+        const last = state.history.pop();
+        if (state.decisions[last.tab]) {
+          delete state.decisions[last.tab][last.id];
+        }
+        state.activeTab = last.tab;
+        state.peekRaw = false;
+        state.cardShownAt = Date.now();
+        saveState();
+        render();
+        showToast("Undid last label");
+      }
+
+      function resetActiveQueue() {
+        const tab = state.activeTab;
+        state.decisions[tab] = {};
+        state.history = state.history.filter(function (h) { return h.tab !== tab; });
+        state.peekRaw = false;
+        state.cardShownAt = Date.now();
+        saveState();
+        render();
+        showToast("Queue reset");
+      }
+
+      function buildExportPayload() {
+        return {
+          schema: "quick_triage_export_v2",
+          exported_at: new Date().toISOString(),
+          decisions: state.decisions
+        };
+      }
+
+      function importJsonPayload(rawText) {
+        const parsed = JSON.parse(rawText);
+        let importedCount = 0;
+
+        // Case 1: sample_100.json from instruction_rot_pilot.py ({ items: [...] })
+        if (parsed && Array.isArray(parsed.items)) {
+          state.queues.blind_label = parsed.items.map(function (it, idx) {
+            return {
+              id: it.id || "rot_" + String(idx + 1).padStart(3, "0"),
+              queue: "blind_label",
+              repo: it.repo || "",
+              file: it.file || "",
+              heading: it.heading || "",
+              raw_text: it.raw_text || it.text || "",
+              masked_text: it.masked_text || it.raw_text || it.text || "",
+              mask_map: it.mask_map || {}
+            };
+          });
+          state.decisions.blind_label = {};
+          state.activeTab = "blind_label";
+          importedCount = state.queues.blind_label.length;
+        } else if (Array.isArray(parsed)) {
+          state.queues.blind_label = parsed;
+          state.decisions.blind_label = {};
+          state.activeTab = "blind_label";
+          importedCount = parsed.length;
+        } else if (parsed && typeof parsed === "object") {
+          // Case 2: multi-queue bundle or preference_gate.py JSON output
+          if (Array.isArray(parsed.blind_label)) {
+            state.queues.blind_label = parsed.blind_label;
+            state.decisions.blind_label = {};
+            importedCount += parsed.blind_label.length;
+          }
+          if (Array.isArray(parsed.rechecks)) {
+            state.queues.rechecks = parsed.rechecks;
+            state.decisions.rechecks = {};
+            importedCount += parsed.rechecks.length;
+          } else if (Array.isArray(parsed.due_rechecks)) {
+            state.queues.rechecks = parsed.due_rechecks.map(function (r, idx) {
+              return {
+                id: r.gate_id || "recheck_" + idx,
+                queue: "rechecks",
+                gate_id: r.gate_id,
+                tier: r.tier || "gate",
+                trigger: r.trigger || "due",
+                text: r.question || r.recheck_question || "",
+                suggested: r.suggested || "keep",
+                suggestion_reason: r.suggestion_reason || "Default recommendation from Preference Kernel."
+              };
+            });
+            state.decisions.rechecks = {};
+            importedCount += state.queues.rechecks.length;
+          }
+          if (Array.isArray(parsed.inbox)) {
+            state.queues.inbox = parsed.inbox;
+            state.decisions.inbox = {};
+            importedCount += parsed.inbox.length;
+          }
+        }
+
+        if (importedCount === 0) {
+          throw new Error("No recognized queue items found in JSON.");
+        }
+        state.peekRaw = false;
+        state.cardShownAt = Date.now();
+        saveState();
+        render();
+        showToast("Imported " + importedCount + " items");
+      }
+
+      // Wire events
+      document.querySelectorAll("[data-scale-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyScale(btn.getAttribute("data-scale-btn"));
+        });
+      });
+
+      document.querySelectorAll("[data-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.activeTab = btn.getAttribute("data-tab");
+          state.peekRaw = false;
+          state.cardShownAt = Date.now();
+          saveState();
+          render();
+        });
+      });
+
+      document.getElementById("btnLeft").addEventListener("click", function () {
+        recordDecision(QUEUE_CONFIG[state.activeTab].left.value);
+      });
+      document.getElementById("btnRight").addEventListener("click", function () {
+        recordDecision(QUEUE_CONFIG[state.activeTab].right.value);
+      });
+      document.getElementById("btnSkip").addEventListener("click", function () {
+        recordDecision(QUEUE_CONFIG[state.activeTab].skip.value);
+      });
+      document.getElementById("undoBtn").addEventListener("click", undoLast);
+      document.getElementById("resetQueueBtn").addEventListener("click", resetActiveQueue);
+
+      // Modal controls
+      const ioModal = document.getElementById("ioModal");
+      const jsonTextarea = document.getElementById("jsonTextarea");
+
+      document.getElementById("openIoBtn").addEventListener("click", function () {
+        jsonTextarea.value = JSON.stringify(buildExportPayload(), null, 2);
+        ioModal.classList.add("open");
+      });
+      document.getElementById("closeIoBtn").addEventListener("click", function () {
+        ioModal.classList.remove("open");
+      });
+      ioModal.addEventListener("click", function (e) {
+        if (e.target === ioModal) ioModal.classList.remove("open");
+      });
+
+      document.getElementById("fileInput").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            importJsonPayload(String(reader.result || ""));
+            ioModal.classList.remove("open");
+          } catch (err) {
+            showToast("Invalid JSON file");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("applyPasteBtn").addEventListener("click", function () {
+        try {
+          importJsonPayload(jsonTextarea.value);
+          ioModal.classList.remove("open");
+        } catch (err) {
+          showToast("Invalid JSON payload");
+        }
+      });
+
+      document.getElementById("exportDownloadBtn").addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "triage_decisions_" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("Downloaded decisions JSON");
+      });
+
+      document.getElementById("copyExportBtn").addEventListener("click", function () {
+        const text = JSON.stringify(buildExportPayload(), null, 2);
+        jsonTextarea.value = text;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Copied JSON to clipboard");
+          }).catch(function () {
+            jsonTextarea.select();
+            document.execCommand("copy");
+            showToast("Copied JSON");
+          });
+        } else {
+          jsonTextarea.select();
+          document.execCommand("copy");
+          showToast("Copied JSON");
+        }
+      });
+
+      document.getElementById("loadSampleBtn").addEventListener("click", function () {
+        state.queues = JSON.parse(JSON.stringify(DEMO_DATA));
+        state.decisions = { blind_label: {}, rechecks: {}, inbox: {} };
+        state.history = [];
+        state.peekRaw = false;
+        state.cardShownAt = Date.now();
+        saveState();
+        render();
+        ioModal.classList.remove("open");
+        showToast("Demo deck restored");
+      });
+
+      // Keyboard shortcuts for desktop testing
+      document.addEventListener("keydown", function (e) {
+        if (ioModal.classList.contains("open")) return;
+        if (e.key === "ArrowLeft") {
+          recordDecision(QUEUE_CONFIG[state.activeTab].left.value);
+        } else if (e.key === "ArrowRight") {
+          recordDecision(QUEUE_CONFIG[state.activeTab].right.value);
+        } else if (e.key === "ArrowDown" || e.key === " ") {
+          e.preventDefault();
+          recordDecision(QUEUE_CONFIG[state.activeTab].skip.value);
+        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+          e.preventDefault();
+          undoLast();
+        }
+      });
+
+      loadState();
+      applyScale(state.scale);
+      render();
+    })();
+  </script>
+</body>
+</html>
